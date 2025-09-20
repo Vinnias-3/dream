@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream-to-Reality Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 Dream-to-Reality Hub</h1>
+        <p class="subtitle">Turn your wildest dreams into actionable steps!</p>
+
+        <textarea id="dreamInput" placeholder="Type your dream here..."></textarea>
+        <button onclick="convertDream()">🚀 Convert to Reality</button>
+
+        <div id="resultBox">
+            <h2>📌 Action Plan:</h2>
+            <pre id="result"></pre>
+        </div>
+    </div>
+
+    <script>
+        async function convertDream() {
+            const dream = document.getElementById("dreamInput").value;
+
+            if (!dream.trim()) {
+                document.getElementById("result").innerText = "⚠️ Please enter a dream first.";
+                return;
+            }
+
+            try {
+                const response = await fetch("http://127.0.0.1:5500/analyze", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ dream })
+                });
+
+                const data = await response.json();
+                document.getElementById("result").innerText = data.plan;
+            } catch (error) {
+                document.getElementById("result").innerText = "❌ Error connecting to backend. Make sure Flask is running.";
+            }
+        }
+    </script>
+</body>
+</html>
